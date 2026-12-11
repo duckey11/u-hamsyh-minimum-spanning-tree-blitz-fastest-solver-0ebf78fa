@@ -1,3 +1,4 @@
+import operator
 import os
 import sys
 
@@ -20,15 +21,14 @@ def main():
 
     with open(in_path, "rb") as f:
         data = f.read()
-    nums = list(map(int, data.split()))
-    n = nums[0]
+    it = map(int, data.split())
+    n = next(it)
+    m = next(it)
     if n == 1:
         ans = b"0\n"
     else:
-        m = nums[1]
         if m:
-            edges = list(zip(nums[4::3], nums[2::3], nums[3::3]))
-            edges.sort()
+            edges = sorted(zip(*[it] * 3), key=operator.itemgetter(2))
         else:
             edges = []
         parent = list(range(n))
@@ -36,7 +36,7 @@ def main():
         total = 0
         taken = 0
         need = n - 1
-        for w, u, v in edges:
+        for u, v, w in edges:
             if u == v:
                 continue
             ru = u
